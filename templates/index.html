@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Flight Fare Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Header -->
+        <header class="hero">
+
+            <div class="hero-icon">
+                ✈
+            </div>
+
+            <div>
+                <h1>Flight Fare Predictor</h1>
+                <p>Predict your flight ticket price using Machine Learning</p>
+            </div>
+
+        </header>
+
+
+        <!-- Main Card -->
+        <main class="card">
+
+            <div class="card-heading">
+                <h2>Flight Details</h2>
+                <p>Enter your journey information below</p>
+            </div>
+
+
+            <form action="/predict" method="POST">
+
+
+                <!-- SECTION 1 -->
+                <div class="section-title">
+                    <span>01</span>
+                    <h3>Flight Information</h3>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Airline -->
+                    <div class="form-group">
+                        <label for="airline">Airline</label>
+
+                        <select id="airline"
+                                name="airline"
+                                required>
+
+                            <option value="">Select Airline</option>
+
+                            <option value="Air India">Air India</option>
+                            <option value="GoAir">GoAir</option>
+                            <option value="IndiGo">IndiGo</option>
+                            <option value="Jet Airways">Jet Airways</option>
+                            <option value="Jet Airways Business">
+                                Jet Airways Business
+                            </option>
+                            <option value="Multiple carriers">
+                                Multiple carriers
+                            </option>
+                            <option value="Multiple carriers Premium economy">
+                                Multiple carriers Premium economy
+                            </option>
+                            <option value="SpiceJet">SpiceJet</option>
+                            <option value="Trujet">Trujet</option>
+                            <option value="Vistara">Vistara</option>
+                            <option value="Vistara Premium economy">
+                                Vistara Premium economy
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <!-- Source -->
+                    <div class="form-group">
+                        <label for="source">Source</label>
+
+                        <select id="source"
+                                name="source"
+                                required>
+
+                            <option value="">Select Source</option>
+
+                            <option value="Banglore">Banglore</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Mumbai">Mumbai</option>
+
+                        </select>
+                    </div>
+
+
+                    <!-- Destination -->
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+
+                        <select id="destination"
+                                name="destination"
+                                required>
+
+                            <option value="">Select Destination</option>
+
+                            <option value="Banglore">Banglore</option>
+                            <option value="Cochin">Cochin</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="New Delhi">New Delhi</option>
+
+                        </select>
+                    </div>
+
+
+                    <!-- Total Stops -->
+                    <div class="form-group">
+                        <label for="total_stops">Total Stops</label>
+
+                        <select id="total_stops"
+                                name="total_stops"
+                                required>
+
+                            <option value="">Select Stops</option>
+
+                            <option value="0">Non-stop</option>
+                            <option value="1">1 Stop</option>
+                            <option value="2">2 Stops</option>
+                            <option value="3">3 Stops</option>
+                            <option value="4">4 Stops</option>
+
+                        </select>
+                    </div>
+
+                </div>
+
+
+                <!-- SECTION 2 -->
+                <div class="section-title">
+                    <span>02</span>
+                    <h3>Journey Details</h3>
+                </div>
+
+
+                <div class="form-grid">
+
+                    <!-- Journey Day -->
+                    <div class="form-group">
+
+                        <label for="journey_day">
+                            Journey Day
+                        </label>
+
+                        <input type="number"
+                               id="journey_day"
+                               name="journey_day"
+                               min="1"
+                               max="31"
+                               placeholder="Example: 15"
+                               required>
+
+                    </div>
+
+
+                    <!-- Journey Month -->
+                    <div class="form-group">
+
+                        <label for="journey_month">
+                            Journey Month
+                        </label>
+
+                        <select id="journey_month"
+                                name="journey_month"
+                                required>
+
+                            <option value="">Select Month</option>
+
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Duration -->
+                    <div class="form-group">
+
+                        <label for="duration_minutes">
+                            Duration
+                        </label>
+
+                        <div class="input-with-unit">
+
+                            <input type="number"
+                                   id="duration_minutes"
+                                   name="duration_minutes"
+                                   min="1"
+                                   placeholder="Example: 170"
+                                   required>
+
+                            <span>min</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Additional Info -->
+                    <div class="form-group">
+
+                        <label for="additional_info">
+                            Additional Information
+                        </label>
+
+                        <select id="additional_info"
+                                name="additional_info"
+                                required>
+
+                            <option value="">Select Information</option>
+
+                            <option value="No info">
+                                No info
+                            </option>
+
+                            <option value="In-flight meal not included">
+                                In-flight meal not included
+                            </option>
+
+                            <option value="No check-in baggage included">
+                                No check-in baggage included
+                            </option>
+
+                            <option value="1 Short layover">
+                                1 Short layover
+                            </option>
+
+                            <option value="1 Long layover">
+                                1 Long layover
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SECTION 3 -->
+                <div class="section-title">
+                    <span>03</span>
+                    <h3>Departure & Arrival</h3>
+                </div>
+
+
+                <div class="time-grid">
+
+                    <!-- Departure -->
+                    <div class="time-card">
+
+                        <div class="time-title">
+                            <span class="time-icon">🛫</span>
+                            <div>
+                                <strong>Departure</strong>
+                                <small>24-hour format</small>
+                            </div>
+                        </div>
+
+                        <div class="two-inputs">
+
+                            <input type="number"
+                                   name="departure_hour"
+                                   min="0"
+                                   max="23"
+                                   placeholder="Hour"
+                                   required>
+
+                            <input type="number"
+                                   name="departure_minute"
+                                   min="0"
+                                   max="59"
+                                   placeholder="Minute"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Arrival -->
+                    <div class="time-card">
+
+                        <div class="time-title">
+                            <span class="time-icon">🛬</span>
+                            <div>
+                                <strong>Arrival</strong>
+                                <small>24-hour format</small>
+                            </div>
+                        </div>
+
+                        <div class="two-inputs">
+
+                            <input type="number"
+                                   name="arrival_hour"
+                                   min="0"
+                                   max="23"
+                                   placeholder="Hour"
+                                   required>
+
+                            <input type="number"
+                                   name="arrival_minute"
+                                   min="0"
+                                   max="59"
+                                   placeholder="Minute"
+                                   required>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Route -->
+                <div class="route-group">
+
+                    <label for="route">Route</label>
+
+                    <input type="text"
+                           id="route"
+                           name="route"
+                           placeholder="Example: BLR → DEL"
+                           required>
+
+                    <small>
+                        Enter the route exactly as represented in the training data.
+                    </small>
+
+                </div>
+
+
+                <!-- Submit -->
+                <button type="submit" class="predict-btn">
+
+                    <span>Predict Flight Fare</span>
+                    <span class="arrow">→</span>
+
+                </button>
+
+            </form>
+
+
+            <!-- Prediction Result -->
+            {% if prediction %}
+
+            <div class="result">
+
+                <div class="result-icon">
+                    ✈
+                </div>
+
+                <div class="result-content">
+
+                    <span>Estimated Flight Fare</span>
+
+                    <h2>₹ {{ prediction }}</h2>
+
+                    <p>
+                        Your estimated ticket price based on the
+                        provided flight details.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </main>
+
+
+        <!-- Footer -->
+        <footer>
+
+            <span>Flight Fare Prediction</span>
+
+            <span>Machine Learning Project</span>
+
+        </footer>
+
+    </div>
+
+</body>
+
+</html>
